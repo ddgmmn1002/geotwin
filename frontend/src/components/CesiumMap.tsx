@@ -59,10 +59,16 @@ export function CesiumMap({
     //환경변수 대신 토큰 사용할 방법 찾기. (브라우저에 노출될 위험이 있음.)
 
     const viewer = new Viewer(containerRef.current, {
-      baseLayerPicker: false, //베이스맵 선택 UI 제거
-      geocoder: false, //주소검색 UI 제거
       animation: false, //시간 애니메이션 위젯 제거
       timeline: false, //타임라인 제거
+      geocoder: false, //주소검색 UI 제거
+      baseLayerPicker: false, //베이스맵 선택 UI 제거
+      sceneModePicker: false,
+      homeButton: false,
+      navigationHelpButton: false,
+      fullscreenButton: false,
+      infoBox: false,
+      selectionIndicator: false,
       terrain: Terrain.fromWorldTerrain(), //Terrain 객체 생성.
     });
     //뷰어 인스턴스 생성.지도가 표시될 html과 초기 설정 객체를 전달하여 인스턴스 생성
