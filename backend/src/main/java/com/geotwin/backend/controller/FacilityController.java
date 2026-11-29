@@ -13,7 +13,7 @@ import java.util.List;
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/api/facilities")
-public class FacilirtyController {
+public class FacilityController {
     private final FacilityService facilityService;
 
     @GetMapping("/{id}")

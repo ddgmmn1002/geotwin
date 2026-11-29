@@ -109,17 +109,14 @@ class FacilityRepositoryTest {
     @Test
     @DisplayName("300m 반경 밖의 시설은 반환하지 않는다")
     void searchWithin300Meters() {
-        // Given
         insertFacility(-101L, 299);
         insertFacility(-102L, 301);
 
-        // When
         List<NearbyFacilityProjection> result =
                 facilityRepository.findNearest(
                         0.0, 0.0, 300.0, sampleDate
                 );
 
-        // Then
         assertEquals(1, result.size());
         assertEquals(-101L, result.get(0).getId());
         assertEquals(299.0, result.get(0).getDistanceMeters(), 0.1);
@@ -128,18 +125,15 @@ class FacilityRepositoryTest {
     @Test
     @DisplayName("500m 반경 안의 시설만 반환한다")
     void searchWithin500Meters() {
-        // Given
         insertFacility(-101L, 301);
         insertFacility(-102L, 499);
         insertFacility(-103L, 501);
 
-        // When
         List<NearbyFacilityProjection> result =
                 facilityRepository.findNearest(
                         0.0, 0.0, 500.0, sampleDate
                 );
 
-        // Then
         assertEquals(2, result.size());
 
         assertEquals(-101L, result.get(0).getId());
@@ -152,16 +146,13 @@ class FacilityRepositoryTest {
     @Test
     @DisplayName("반경 내 시설이 없으면 빈 리스트를 반환한다")
     void findNoFacilities() {
-        // Given
         insertFacility(-101L, 501);
 
-        // When
         List<NearbyFacilityProjection> result =
                 facilityRepository.findNearest(
                         0.0, 0.0, 500.0, sampleDate
                 );
 
-        // Then
         assertNotNull(result);
         assertTrue(result.isEmpty());
     }
