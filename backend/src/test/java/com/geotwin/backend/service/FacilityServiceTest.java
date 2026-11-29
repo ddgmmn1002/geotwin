@@ -41,7 +41,6 @@ class FacilityServiceTest {
     @ValueSource(doubles = {300, 500})
     @DisplayName("정상 검색 시 시설 정보가 올바르게 반환된다")
     void findNearest(double radiusMeters) {
-        // Given
         NearbyFacilityProjection projection =
                 mock(NearbyFacilityProjection.class);
         //projection은 인터페이스이며 구현 객체가 없어 mock으로 구성.
@@ -61,14 +60,12 @@ class FacilityServiceTest {
                 126.9780, 37.5665, radiusMeters, sampleDate
         )).thenReturn(List.of(projection));
 
-        // When
         List<NearbyFacilityResponse> result =
                 facilityService.findNearest(
                         126.9780, 37.5665,
                         radiusMeters, sampleDate
                 );
 
-        // Then
         assertEquals(1, result.size());
 
         NearbyFacilityResponse facility = result.get(0);
@@ -92,18 +89,15 @@ class FacilityServiceTest {
     @Test
     @DisplayName("검색 결과가 없으면 빈 리스트를 반환한다")
     void findNearestEmptyResult() {
-        // Given
         when(facilityRepository.findNearest(
                 0.0, 0.0, 300.0, sampleDate
         )).thenReturn(List.of());
 
-        // When
         List<NearbyFacilityResponse> result =
                 facilityService.findNearest(
                         0.0, 0.0, 300, sampleDate
                 );
 
-        // Then
         assertNotNull(result);
         assertTrue(result.isEmpty());
 
@@ -187,19 +181,16 @@ class FacilityServiceTest {
     @Test
     @DisplayName("존재하지 않는 시설을 조회하면 404 예외가 발생한다")
     void facilityNotFound() {
-        // Given
         Long id = 999999L;
 
         when(facilityRepository.findById(id))
                 .thenReturn(Optional.empty());
 
-        // When
         var exception = assertThrows(
                 ResponseStatusException.class,
                 () -> facilityService.findById(id)
         );
 
-        // Then
         assertEquals(
                 HttpStatus.NOT_FOUND,
                 exception.getStatusCode()
